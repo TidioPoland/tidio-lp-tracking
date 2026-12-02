@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getBreakpoint = exports.getCategoryFromDomain = exports.getDefaultEventProperties = exports.getLanguage = exports.getReferrerWithoutProtocol = exports.getReferringDomain = exports.getUtmParams = exports.getSearchParam = exports.Utm = exports.sendEventToGoogleAnalytics = exports.useGoogleAnalytics = exports.onConsentChanged = exports.getConsentId = exports.isCookiebotLoaded = exports.hasPreferencesConsent = exports.hasMarketingConsent = exports.hasAnalyticsConsent = exports.setUserProperties = exports.setUserId = exports.trackCTAClick = exports.trackPageView = exports.track = exports.CookiebotStyleProvider = exports.CookiebotScript = exports.useAnalytics = exports.AnalyticsProvider = void 0;
+exports.getBreakpoint = exports.getCategoryFromDomain = exports.getDefaultEventProperties = exports.getLanguage = exports.getReferrerWithoutProtocol = exports.getReferringDomain = exports.getUtmParams = exports.getSearchParam = exports.Utm = exports.sendEventToGoogleAnalytics = exports.useGoogleAnalytics = exports.onConsentChanged = exports.getConsentId = exports.isCookiebotLoaded = exports.hasPreferencesConsent = exports.hasMarketingConsent = exports.hasAnalyticsConsent = exports.TIDIO_POSTHOG_HOST = exports.setUserProperties = exports.setUserId = exports.trackCTAClick = exports.trackPageView = exports.track = exports.CookiebotStyleProvider = exports.CookiebotScript = exports.useAnalytics = exports.AnalyticsProvider = void 0;
 var AnalyticsProvider_1 = require("./AnalyticsProvider");
 Object.defineProperty(exports, "AnalyticsProvider", { enumerable: true, get: function () { return AnalyticsProvider_1.AnalyticsProvider; } });
 var useAnalytics_1 = require("./useAnalytics");
@@ -15,6 +15,8 @@ Object.defineProperty(exports, "trackPageView", { enumerable: true, get: functio
 Object.defineProperty(exports, "trackCTAClick", { enumerable: true, get: function () { return amplitude_1.trackCTAClick; } });
 Object.defineProperty(exports, "setUserId", { enumerable: true, get: function () { return amplitude_1.setUserId; } });
 Object.defineProperty(exports, "setUserProperties", { enumerable: true, get: function () { return amplitude_1.setUserProperties; } });
+var posthog_1 = require("./posthog");
+Object.defineProperty(exports, "TIDIO_POSTHOG_HOST", { enumerable: true, get: function () { return posthog_1.TIDIO_POSTHOG_HOST; } });
 var cookiebot_1 = require("./cookiebot");
 Object.defineProperty(exports, "hasAnalyticsConsent", { enumerable: true, get: function () { return cookiebot_1.hasAnalyticsConsent; } });
 Object.defineProperty(exports, "hasMarketingConsent", { enumerable: true, get: function () { return cookiebot_1.hasMarketingConsent; } });

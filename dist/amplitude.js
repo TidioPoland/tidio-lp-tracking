@@ -4,6 +4,7 @@ exports.trackCTAClick = exports.setUserProperties = exports.setUserId = exports.
 const analytics_browser_1 = require("@amplitude/analytics-browser");
 const utils_1 = require("./utils");
 const cookiebot_1 = require("./cookiebot");
+const posthog_1 = require("./posthog");
 // Store the Amplitude instance globally
 let amplitudeInstance = null;
 let initialized = false;
@@ -48,13 +49,15 @@ const track = (eventName, eventProperties) => {
             console.debug("Analytics consent not granted. Skipping event tracking:", eventName);
             return;
         }
+        const properties = Object.assign(Object.assign({}, (0, utils_1.getDefaultEventProperties)()), eventProperties);
         const instance = (0, exports.amplitudeInit)();
         if (instance) {
-            instance.track(eventName, Object.assign(Object.assign({}, (0, utils_1.getDefaultEventProperties)()), eventProperties));
+            instance.track(eventName, properties);
         }
         else {
             console.warn("Amplitude instance not available for tracking event:", eventName);
         }
+        (0, posthog_1.capturePosthogEvent)(eventName, properties);
     }
 };
 exports.track = track;
@@ -65,10 +68,12 @@ const trackPageView = () => {
             console.debug("Analytics consent not granted. Skipping page view tracking.");
             return;
         }
+        const properties = (0, utils_1.getDefaultEventProperties)();
         const instance = (0, exports.amplitudeInit)();
         if (instance) {
-            instance.track("Homepage: Page Opened", (0, utils_1.getDefaultEventProperties)());
+            instance.track("Homepage: Page Opened", properties);
         }
+        (0, posthog_1.capturePosthogEvent)("Homepage: Page Opened", properties);
     }
 };
 exports.trackPageView = trackPageView;
@@ -82,6 +87,7 @@ const setUserId = (userId) => {
         }
         const instance = (0, exports.amplitudeInit)();
         instance === null || instance === void 0 ? void 0 : instance.setUserId(userId);
+        (0, posthog_1.identifyPosthogUser)(userId);
     }
 };
 exports.setUserId = setUserId;
@@ -101,6 +107,7 @@ const setUserProperties = (properties) => {
             identify.set(key, value);
         });
         instance === null || instance === void 0 ? void 0 : instance.identify(identify);
+        (0, posthog_1.setPosthogPersonProperties)(properties);
     }
 };
 exports.setUserProperties = setUserProperties;
@@ -111,10 +118,12 @@ const trackCTAClick = (ctaPosition, ctaText) => {
             console.debug("Analytics consent not granted. Skipping CTA click tracking.");
             return;
         }
+        const properties = Object.assign(Object.assign({}, (0, utils_1.getDefaultEventProperties)()), { cta_position: ctaPosition, cta_text: ctaText });
         const instance = (0, exports.amplitudeInit)();
         if (instance) {
-            instance.track("Homepage: CTA Clicked", Object.assign(Object.assign({}, (0, utils_1.getDefaultEventProperties)()), { cta_position: ctaPosition, cta_text: ctaText }));
+            instance.track("Homepage: CTA Clicked", properties);
         }
+        (0, posthog_1.capturePosthogEvent)("Homepage: CTA Clicked", properties);
     }
 };
 exports.trackCTAClick = trackCTAClick;

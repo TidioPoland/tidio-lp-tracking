@@ -9,6 +9,7 @@ export {
     setUserId,
     setUserProperties
 } from "./amplitude";
+export { TIDIO_POSTHOG_HOST, type PosthogOptions } from "./posthog";
 export {
     hasAnalyticsConsent,
     hasMarketingConsent,

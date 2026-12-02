@@ -1,12 +1,13 @@
 # @TidioPoland/tidio-lp-tracking
 
-Reusable analytics module for Tidio projects built on Next.js. Supports Amplitude event tracking and Google Analytics data layer (GTM), both with GDPR-compliant Cookiebot integration.
+Reusable analytics module for Tidio projects built on Next.js. Supports Amplitude event tracking (optionally mirrored to PostHog) and Google Analytics data layer (GTM), both with GDPR-compliant Cookiebot integration.
 
 ## Features
 
 - Easy integration with React projects.
 - Provides an `AnalyticsProvider` to initialize Amplitude.
 - Offers a `useAnalytics` hook for Amplitude event tracking.
+- Optionally sends the same events to PostHog, alongside Amplitude.
 - Offers a `useGoogleAnalytics` hook for pushing events to the GTM data layer.
 - Exports individual tracking functions for more granular control.
 - **GDPR Compliance**: Built-in Cookiebot integration ensures analytics only runs when users consent to cookies.
@@ -116,6 +117,31 @@ function MyApp({ Component, pageProps }) {
 - ⚠️ Changing the `logLevel` prop after initialization will log a warning but will not take effect
 - ✅ Set `logLevel` to a stable value at the app level for consistent behavior
 
+### Sending events to PostHog
+
+Pass a `posthog` prop to send every event, page view, CTA click, user ID and user property to PostHog as well, with the same names and properties as in Amplitude. Without it, nothing changes and PostHog never loads.
+
+```tsx
+<AnalyticsProvider
+  apiKey={AMPLITUDE_API_KEY}
+  posthog={{ apiKey: POSTHOG_API_KEY }}
+>
+  <Component {...pageProps} />
+</AnalyticsProvider>
+```
+
+| Option | Default | |
+| --- | --- | --- |
+| `apiKey` | — | PostHog project API key |
+| `host` | `https://jezyk.tidio.com` (Tidio proxy, exported as `TIDIO_POSTHOG_HOST`) | `api_host` |
+| `instanceName` | `tidio` | Name of the PostHog instance, kept apart from the site's own default `posthog` instance |
+| `config` | — | Extra `posthog.init` config, applied over the defaults below |
+
+- PostHog starts on the first event after the user grants Cookiebot statistics consent, the same consent Amplitude waits for.
+- Autocapture, automatic pageviews and pageleaves, session replay, surveys, heatmaps, exception capture and feature flags are off unless turned on through `config`.
+- A PostHog error is caught and logged with `console.warn`. It never throws into the site and never stops the Amplitude event.
+- Like `logLevel`, the options are read once. Later changes are ignored.
+
 2.  **Using the `useAnalytics` hook in your components**:
 
     ```tsx
@@ -218,7 +244,7 @@ Pass extra fields like `userId`, `plan`, or any GTM variable you need alongside 
 
 ### Amplitude Functions (GDPR-Compliant)
 
-All Amplitude functions automatically respect Cookiebot consent. If the user hasn't consented to analytics cookies, these functions will silently skip tracking:
+With the `posthog` prop set, each of these also sends to PostHog. All Amplitude functions automatically respect Cookiebot consent. If the user hasn't consented to analytics cookies, these functions will silently skip tracking:
 
 **Via `useAnalytics` hook:**
 -   `trackEvent(eventName, eventProperties)`: Track custom events
