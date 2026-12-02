@@ -1,13 +1,12 @@
 import posthog, { PostHog, PostHogConfig } from "posthog-js";
 import { hasAnalyticsConsent } from "./cookiebot";
 
-export const TIDIO_POSTHOG_HOST = "https://jezyk.tidio.com";
 const POSTHOG_UI_HOST = "https://eu.posthog.com";
 const TIDIO_POSTHOG_INSTANCE_NAME = "tidio";
 
 export interface PosthogOptions {
     apiKey: string;
-    host?: string;
+    host: string;
     instanceName?: string;
     config?: Partial<PostHogConfig>;
 }
@@ -17,7 +16,7 @@ let posthogClient: PostHog | null = null;
 let hasInitFailed = false;
 
 export const configurePosthog = (options?: PosthogOptions) => {
-    if (!posthogOptions && options?.apiKey) {
+    if (!posthogOptions && options?.apiKey && options.host) {
         posthogOptions = options;
     }
 };
@@ -27,12 +26,7 @@ const startPosthog = (): PostHog | null => {
         return posthogClient;
     }
 
-    const {
-        apiKey,
-        host = TIDIO_POSTHOG_HOST,
-        instanceName = TIDIO_POSTHOG_INSTANCE_NAME,
-        config,
-    } = posthogOptions;
+    const { apiKey, host, instanceName = TIDIO_POSTHOG_INSTANCE_NAME, config } = posthogOptions;
 
     try {
         posthogClient = posthog.init(

@@ -1,8 +1,7 @@
 import { PostHogConfig } from "posthog-js";
-export declare const TIDIO_POSTHOG_HOST = "https://jezyk.tidio.com";
 export interface PosthogOptions {
     apiKey: string;
-    host?: string;
+    host: string;
     instanceName?: string;
     config?: Partial<PostHogConfig>;
 }

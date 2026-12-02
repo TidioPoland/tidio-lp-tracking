@@ -119,12 +119,12 @@ function MyApp({ Component, pageProps }) {
 
 ### Sending events to PostHog
 
-Pass a `posthog` prop to send every event, page view, CTA click, user ID and user property to PostHog as well, with the same names and properties as in Amplitude. Without it, nothing changes and PostHog never loads.
+Pass a `posthog` prop to send every event, page view, CTA click, user ID and user property to PostHog as well, with the same names and properties as in Amplitude. Without both `apiKey` and `host`, nothing changes and PostHog never starts.
 
 ```tsx
 <AnalyticsProvider
   apiKey={AMPLITUDE_API_KEY}
-  posthog={{ apiKey: POSTHOG_API_KEY }}
+  posthog={{ apiKey: POSTHOG_API_KEY, host: POSTHOG_HOST }}
 >
   <Component {...pageProps} />
 </AnalyticsProvider>
@@ -132,8 +132,8 @@ Pass a `posthog` prop to send every event, page view, CTA click, user ID and use
 
 | Option | Default | |
 | --- | --- | --- |
-| `apiKey` | — | PostHog project API key |
-| `host` | Tidio proxy (`TIDIO_POSTHOG_HOST`) | `api_host` |
+| `apiKey` | required | PostHog project API key |
+| `host` | required | `api_host`, the PostHog ingestion host or proxy |
 | `instanceName` | `tidio` | Name of the PostHog instance, kept apart from the site's own default `posthog` instance |
 | `config` | — | Extra `posthog.init` config, applied over the defaults below |
 
