@@ -2,6 +2,10 @@
   "compilerOptions": {
     "target": "ES6",
     "module": "CommonJS",
+    "moduleResolution": "bundler",
+    "types": [
+      "node"
+    ],
     "lib": [
       "dom",
       "es6",

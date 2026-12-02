@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import type { JSX } from "react/jsx-runtime";
 import { Types } from "@amplitude/analytics-browser";
 import { PosthogOptions } from "./posthog";
 interface AnalyticsProviderProps {
@@ -7,5 +8,5 @@ interface AnalyticsProviderProps {
     logLevel?: Types.LogLevel;
     posthog?: PosthogOptions;
 }
-export declare const AnalyticsProvider: ({ apiKey, children, logLevel, posthog }: AnalyticsProviderProps) => import("react/jsx-runtime").JSX.Element;
+export declare const AnalyticsProvider: ({ apiKey, children, logLevel, posthog }: AnalyticsProviderProps) => JSX.Element;
 export {};

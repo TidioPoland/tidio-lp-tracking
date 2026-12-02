@@ -1,3 +1,4 @@
+import type { JSX } from "react/jsx-runtime";
 interface CookiebotScriptProps {
     /**
      * Optional custom data-cbid. If not provided, uses the default from the original script
@@ -12,5 +13,5 @@ interface CookiebotScriptProps {
      */
     locale?: string;
 }
-export declare const CookiebotScript: ({ dataCbid, dataGeoregions, locale }: CookiebotScriptProps) => import("react/jsx-runtime").JSX.Element;
+export declare const CookiebotScript: ({ dataCbid, dataGeoregions, locale }: CookiebotScriptProps) => JSX.Element;
 export {};
