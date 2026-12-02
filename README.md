@@ -133,7 +133,7 @@ Pass a `posthog` prop to send every event, page view, CTA click, user ID and use
 | Option | Default | |
 | --- | --- | --- |
 | `apiKey` | — | PostHog project API key |
-| `host` | `https://jezyk.tidio.com` (Tidio proxy, exported as `TIDIO_POSTHOG_HOST`) | `api_host` |
+| `host` | Tidio proxy (`TIDIO_POSTHOG_HOST`) | `api_host` |
 | `instanceName` | `tidio` | Name of the PostHog instance, kept apart from the site's own default `posthog` instance |
 | `config` | — | Extra `posthog.init` config, applied over the defaults below |
 
