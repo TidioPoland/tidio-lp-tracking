@@ -7,7 +7,8 @@ const react_1 = require("react");
 const amplitude_1 = require("./amplitude");
 const navigation_1 = require("next/navigation");
 const cookiebot_1 = require("./cookiebot");
-const AnalyticsProvider = ({ apiKey, children, logLevel }) => {
+const posthog_1 = require("./posthog");
+const AnalyticsProvider = ({ apiKey, children, logLevel, posthog }) => {
     const pathname = (0, navigation_1.usePathname)();
     const lastPathname = (0, react_1.useRef)(null);
     const hasTrackedInitialPageView = (0, react_1.useRef)(false);
@@ -16,6 +17,9 @@ const AnalyticsProvider = ({ apiKey, children, logLevel }) => {
     (0, react_1.useEffect)(() => {
         (0, amplitude_1.amplitudeInit)(apiKey, logLevel);
     }, [apiKey, logLevel]);
+    (0, react_1.useEffect)(() => {
+        (0, posthog_1.configurePosthog)(posthog);
+    }, [posthog]);
     // Track initial page view only when consent is available and granted
     (0, react_1.useEffect)(() => {
         // Only track if we haven't tracked the initial page view yet and consent is granted

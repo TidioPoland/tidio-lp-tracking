@@ -4,14 +4,16 @@ import { amplitudeInit, trackPageView } from "./amplitude";
 import { usePathname } from "next/navigation";
 import { onConsentChanged, hasAnalyticsConsent } from "./cookiebot";
 import { Types } from "@amplitude/analytics-browser";
+import { configurePosthog, PosthogOptions } from "./posthog";
 
 interface AnalyticsProviderProps {
     apiKey: string;
     children: ReactNode;
     logLevel?: Types.LogLevel;
+    posthog?: PosthogOptions;
 }
 
-export const AnalyticsProvider = ({ apiKey, children, logLevel }: AnalyticsProviderProps) => {
+export const AnalyticsProvider = ({ apiKey, children, logLevel, posthog }: AnalyticsProviderProps) => {
     const pathname = usePathname();
     const lastPathname = useRef<string | null>(null);
     const hasTrackedInitialPageView = useRef<boolean>(false);
@@ -21,6 +23,10 @@ export const AnalyticsProvider = ({ apiKey, children, logLevel }: AnalyticsProvi
     useEffect(() => {
         amplitudeInit(apiKey, logLevel);
     }, [apiKey, logLevel]);
+
+    useEffect(() => {
+        configurePosthog(posthog);
+    }, [posthog]);
 
     // Track initial page view only when consent is available and granted
     useEffect(() => {

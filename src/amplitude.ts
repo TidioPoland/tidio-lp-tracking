@@ -1,6 +1,7 @@
 import { createInstance, Types, Identify } from '@amplitude/analytics-browser';
 import { getDefaultEventProperties } from "./utils";
 import { hasAnalyticsConsent } from "./cookiebot";
+import { capturePosthogEvent, identifyPosthogUser, setPosthogPersonProperties } from "./posthog";
 
 // Store the Amplitude instance globally
 let amplitudeInstance: ReturnType<typeof createInstance> | null = null;
@@ -60,15 +61,17 @@ export const track = (eventName: string, eventProperties?: Record<string, any>) 
             return;
         }
 
+        const properties = {
+            ...getDefaultEventProperties(),
+            ...eventProperties,
+        };
         const instance = amplitudeInit();
         if (instance) {
-            instance.track(eventName, {
-                ...getDefaultEventProperties(),
-                ...eventProperties,
-            });
+            instance.track(eventName, properties);
         } else {
             console.warn("Amplitude instance not available for tracking event:", eventName);
         }
+        capturePosthogEvent(eventName, properties);
     }
 };
 
@@ -80,10 +83,12 @@ export const trackPageView = () => {
             return;
         }
 
+        const properties = getDefaultEventProperties();
         const instance = amplitudeInit();
         if (instance) {
-            instance.track("Homepage: Page Opened", getDefaultEventProperties());
+            instance.track("Homepage: Page Opened", properties);
         }
+        capturePosthogEvent("Homepage: Page Opened", properties);
     }
 };
 
@@ -98,6 +103,7 @@ export const setUserId = (userId: string) => {
 
         const instance = amplitudeInit();
         instance?.setUserId(userId);
+        identifyPosthogUser(userId);
     }
 };
 
@@ -121,6 +127,7 @@ export const setUserProperties = (properties: Record<string, any>) => {
         });
 
         instance?.identify(identify);
+        setPosthogPersonProperties(properties);
     }
 };
 
@@ -132,13 +139,15 @@ export const trackCTAClick = (ctaPosition: string, ctaText: string) => {
             return;
         }
 
+        const properties = {
+            ...getDefaultEventProperties(),
+            cta_position: ctaPosition,
+            cta_text: ctaText,
+        };
         const instance = amplitudeInit();
         if (instance) {
-            instance.track("Homepage: CTA Clicked", {
-                ...getDefaultEventProperties(),
-                cta_position: ctaPosition,
-                cta_text: ctaText,
-            });
+            instance.track("Homepage: CTA Clicked", properties);
         }
+        capturePosthogEvent("Homepage: CTA Clicked", properties);
     }
 };

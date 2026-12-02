@@ -1,7 +1,7 @@
 {
   "name": "@TidioPoland/tidio-lp-tracking",
   "version": "0.4.0",
-  "description": "Reusable Amplitude analytics module for Tidio projects.",
+  "description": "Reusable Amplitude and PostHog analytics module for Tidio projects.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
@@ -10,7 +10,8 @@
     "version": "npm run build && git add dist"
   },
   "dependencies": {
-    "@amplitude/analytics-browser": "^2.13.3"
+    "@amplitude/analytics-browser": "^2.13.3",
+    "posthog-js": "^1.456.5"
   },
   "peerDependencies": {
     "react": ">=17.0.0",
@@ -27,6 +28,7 @@
   "keywords": [
     "react",
     "amplitude",
+    "posthog",
     "analytics",
     "tracking",
     "tidio",

@@ -9,6 +9,7 @@ export {
     setUserId,
     setUserProperties
 } from "./amplitude";
+export { type PosthogOptions } from "./posthog";
 export {
     hasAnalyticsConsent,
     hasMarketingConsent,
