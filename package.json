@@ -10,8 +10,8 @@
     "version": "npm run build && git add dist"
   },
   "dependencies": {
-    "@amplitude/analytics-browser": "^2.51.0",
-    "posthog-js": "^1.456.6"
+    "@amplitude/analytics-browser": "^2.50.1",
+    "posthog-js": "^1.455.4"
   },
   "peerDependencies": {
     "react": ">=17.0.0",
