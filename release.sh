@@ -22,6 +22,10 @@ if ! [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
   exit 1
 fi
 
+# Runs before anything is committed, tagged or pushed
+echo "🔎 Checking dependency minimums..."
+npm run check:dependencies
+
 # Update package.json version (runs npm "version" script: build + git add dist)
 echo "📝 Updating package.json version to $VERSION"
 npm version "$VERSION" --no-git-tag-version
