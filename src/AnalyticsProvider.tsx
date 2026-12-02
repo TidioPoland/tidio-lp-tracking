@@ -1,5 +1,6 @@
 "use client";
 import { ReactNode, useEffect, useRef } from "react";
+import type { JSX } from "react/jsx-runtime";
 import { amplitudeInit, trackPageView } from "./amplitude";
 import { usePathname } from "next/navigation";
 import { onConsentChanged, hasAnalyticsConsent } from "./cookiebot";
@@ -13,7 +14,7 @@ interface AnalyticsProviderProps {
     posthog?: PosthogOptions;
 }
 
-export const AnalyticsProvider = ({ apiKey, children, logLevel, posthog }: AnalyticsProviderProps) => {
+export const AnalyticsProvider = ({ apiKey, children, logLevel, posthog }: AnalyticsProviderProps): JSX.Element => {
     const pathname = usePathname();
     const lastPathname = useRef<string | null>(null);
     const hasTrackedInitialPageView = useRef<boolean>(false);
