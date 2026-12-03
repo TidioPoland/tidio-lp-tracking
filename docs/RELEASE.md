@@ -79,12 +79,13 @@ The script installs the minimums with `npm install --no-save` and runs `npm ci` 
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every pull request, on pushes to `master` and on `v*` tags:
+`.github/workflows/ci.yml` runs on every pull request, on pushes to `master` and on `v*` tags. Each job shows up as its own check on the pull request:
 
-1. `npm ci` and `npm run build`
-2. fails if the build changes `dist/`, meaning the committed `dist/` is out of date
-3. `npm audit`
-4. `npm run check:dependencies`
+| Check | What it runs | Fails when |
+|---|---|---|
+| Build and committed dist/ | `npm ci`, `npm run build` | `tsc` reports an error, or the build changes `dist/` (someone changed `src/` without committing the rebuilt `dist/`) |
+| Known vulnerabilities (npm audit) | `npm audit` | any package in `package-lock.json` has a known advisory |
+| Dependency minimums (3-day age, type-check) | `npm run check:dependencies` | see [Dependency checks](#dependency-checks) |
 
 `release.sh` pushes the tag right away, so it runs `check:dependencies` itself instead of waiting for CI.
 
